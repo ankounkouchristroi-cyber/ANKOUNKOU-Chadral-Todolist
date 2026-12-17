@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List — Formulaire complet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <h1>Ma To-Do List</h1>
+
+    <form id="taskForm" class="task-form" novalidate>
+      <div class="field">
+        <label for="title">Titre <span class="required">*</span></label>
+        <input
+          type="text"
+          id="title"
+          name="title"
+          placeholder="Ex : Réviser le cours de JS"
+          required
+          minlength="3"
+          maxlength="80"
+          autocomplete="off"
+        >
+        <small class="error" id="titleError"></small>
+      </div>
+
+      <div class="field">
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          name="description"
+          placeholder="Détails optionnels..."
+          rows="2"
+          maxlength="200"
+        ></textarea>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="priority">Priorité</label>
+          <select id="priority" name="priority">
+            <option value="low">Basse</option>
+            <option value="medium" selected>Moyenne</option>
+            <option value="high">Haute</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="category">Catégorie</label>
+          <select id="category" name="category">
+            <option value="perso">Perso</option>
+            <option value="travail">Travail</option>
+            <option value="etudes">Études</option>
+            <option value="sante">Santé</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="dueDate">Échéance</label>
+          <input type="date" id="dueDate" name="dueDate">
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">Ajouter la tâche</button>
+    </form>
+
+    <div class="toolbar">
+  <input
+    type="search"
+    id="searchInput"
+    class="search-input"
+    placeholder="Rechercher une tâche..."
+  >
+
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">Toutes</button>
+    <button class="filter-btn" data-filter="active">Actives</button>
+    <button class="filter-btn" data-filter="done">Terminées</button>
+  </div>
+
+  <select id="sortSelect" class="sort-select">
+    <option value="date">Trier : Date d'ajout</option>
+    <option value="priority">Trier : Priorité</option>
+    <option value="dueDate">Trier : Échéance</option>
+  </select>
+</div>
+
+    <ul id="taskList" class="task-list"></ul>
+
+    <p id="emptyState" class="empty" hidden>Aucune tâche pour le moment</p>
+    <p id="counter" class="counter">0 tâche(s)</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
